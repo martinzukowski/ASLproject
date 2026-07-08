@@ -78,6 +78,36 @@ def index_middle_together(landmarks: Sequence, threshold: float) -> bool:
     return distance(_pt(landmarks, INDEX_TIP), _pt(landmarks, MIDDLE_TIP)) < threshold
 
 
+def thumb_index_touch(landmarks: Sequence, threshold: float) -> bool:
+    return distance(_pt(landmarks, THUMB_TIP), _pt(landmarks, INDEX_TIP)) < threshold
+
+
+def thumb_near_middle(landmarks: Sequence, threshold: float) -> bool:
+    return distance(_pt(landmarks, THUMB_TIP), _pt(landmarks, MIDDLE_TIP)) < threshold
+
+
+def count_partial_fingers(
+    landmarks: Sequence,
+    finger_pairs: Sequence[tuple[int, int]],
+    *,
+    extended_ratio: float,
+    curled_ratio: float,
+) -> int:
+    """Count fingers that are neither clearly extended nor clearly curled."""
+    count = 0
+    for tip_idx, pip_idx in finger_pairs:
+        state = finger_extended(
+            landmarks,
+            tip_idx,
+            pip_idx,
+            extended_ratio=extended_ratio,
+            curled_ratio=curled_ratio,
+        )
+        if state is None:
+            count += 1
+    return count
+
+
 def palm_center(landmarks: Sequence) -> tuple[float, float]:
     xs = [landmarks[i].x for i in (WRIST, INDEX_PIP, MIDDLE_PIP, RING_PIP, PINKY_PIP)]
     ys = [landmarks[i].y for i in (WRIST, INDEX_PIP, MIDDLE_PIP, RING_PIP, PINKY_PIP)]

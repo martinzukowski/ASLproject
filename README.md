@@ -5,7 +5,7 @@ Real-time ASL fingerspelling teacher using webcam hand tracking (MediaPipe + Ope
 ## Features
 
 - Live hand landmark tracking (up to 2 hands)
-- Rule-based ASL letter detection (A, B, D, I, L, O, R, U, V, W, Y)
+- Rule-based ASL letter detection (A, B, C, D, E, F, I, K, L, O, R, T, U, V, W, Y)
 - Fingerspelled word building with practice prompts
 - Hidden Naruto easter eggs: Fireball Jutsu combo and Shadow Clone pose
 
